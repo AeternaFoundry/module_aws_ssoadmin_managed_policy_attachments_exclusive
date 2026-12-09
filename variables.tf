@@ -7,6 +7,9 @@ Required:
     - permission_set_arn
 Optional:
     - region
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -14,6 +17,10 @@ EOT
     managed_policy_arns = set(string)
     permission_set_arn  = string
     region              = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
